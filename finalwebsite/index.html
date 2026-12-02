@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Chip Manufacturing Data Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__title">Intel Chip Manufacturing</span>
+      <span class="brand__sub">Data Assistant</span>
+    </div>
+    <div class="status" id="status" data-state="checking">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-label" id="statusLabel">Checking agent&hellip;</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__content">
+    <span class="hero__tag">CSE 412 &middot; Phase 3</span>
+    <h1>Ask the factory floor a question.</h1>
+    <p class="hero__sub">Plain English goes in. Real SQL, real rows from PostgreSQL, and an explanation come back out.</p>
+  </div>
+</section>
+
+<main class="layout">
+
+  <section class="column-main">
+
+    <form class="ask-card" id="askForm" autocomplete="off">
+      <label class="ask-label" for="question">What do you want to know?</label>
+      <div class="ask-row">
+        <input
+          type="text"
+          id="question"
+          name="question"
+          placeholder="e.g. Which machines have been idle the most?"
+          aria-label="Your question about machine activity"
+          required>
+        <button type="submit" id="askButton">Ask</button>
+      </div>
+      <p class="ask-hint">The assistant turns your question into SQL, runs it on the PostgreSQL database, and explains the result.</p>
+    </form>
+
+    <section class="examples" aria-labelledby="examplesHeading">
+      <h2 id="examplesHeading">Try one of these</h2>
+      <p class="examples-sub">The seven questions from our Phase&nbsp;1 proposal.</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="results" id="results" hidden>
+
+      <div class="result-block" id="answerBlock">
+        <h2>Answer</h2>
+        <p class="answer-text" id="answerText" aria-live="polite"></p>
+      </div>
+
+      <div class="result-block" id="tableBlock">
+        <div class="result-head">
+          <h2>Results</h2>
+          <span class="rowcount" id="rowCount"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="resultTable">
+            <thead><tr id="resultHead"></tr></thead>
+            <tbody id="resultBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="result-block sql-block" id="sqlBlock">
+        <summary>
+          <h2>SQL the assistant ran</h2>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <pre><code id="sqlText"></code></pre>
+      </details>
+
+    </section>
+
+    <section class="placeholder" id="placeholder">
+      <div class="placeholder-icon" aria-hidden="true"></div>
+      <p>Ask a question above, or pick one of the examples, to see results here.</p>
+    </section>
+
+    <section class="errorbox" id="errorBox" hidden role="alert">
+      <h2 id="errorTitle">Something went wrong</h2>
+      <p id="errorText"></p>
+    </section>
+
+  </section>
+
+  <aside class="column-side">
+    <section class="panel">
+      <h2>Database</h2>
+      <p class="panel-sub">Phase&nbsp;2 schema, loaded from <code>phase2_dump.sql</code>.</p>
+      <ul class="schema-list" id="schemaList"></ul>
+      <p class="panel-foot">Questions are answered from <strong>machine</strong> and <strong>activity_record</strong>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>1</span> You ask a question in plain English.</li>
+        <li><span>2</span> The LLM agent picks the data it needs.</li>
+        <li><span>3</span> It runs SQL against PostgreSQL.</li>
+        <li><span>4</span> It explains the result back to you.</li>
+      </ol>
+    </section>
+  </aside>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>CSE 412 Final Project</p>
+    <p class="footer-mode" id="footerMode"></p>
+  </div>
+</footer>
+
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
